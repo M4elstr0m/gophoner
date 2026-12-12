@@ -63,3 +63,5 @@ require (
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.35.0 // indirect
 )
+
+retract v1.0.1 // Published by mistake, use v1.0.2 or later.
