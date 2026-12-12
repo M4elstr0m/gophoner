@@ -2,7 +2,6 @@ package version
 
 import (
 	"runtime/debug"
-	"strings"
 
 	"github.com/charmbracelet/lipgloss"
 )
@@ -29,5 +28,5 @@ func init() {
 	if !ok || info.Main.Version == "" || info.Main.Version == "(devel)" {
 		return
 	}
-	Version = strings.TrimPrefix(info.Main.Version, "v")
+	Version = info.Main.Version
 }
