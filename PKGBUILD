@@ -15,7 +15,7 @@ build() {
   cd "$pkgname-$pkgver"
   export CGO_ENABLED=0
   export GOFLAGS="-mod=readonly -modcacherw -trimpath"
-  go build -ldflags "-s -w -X github.com/M4elstr0m/gophoner/internal/version.Version=v$pkgver" -o "$pkgname" ./cmd/gophoner
+  go build -ldflags "-s -w -X github.com/M4elstr0m/gophoner/internal/version.Version=$pkgver" -o "$pkgname" ./cmd/gophoner
 }
 
 package() {
