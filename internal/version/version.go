@@ -1,6 +1,11 @@
 package version
 
-import "github.com/charmbracelet/lipgloss"
+import (
+	"runtime/debug"
+	"strings"
+
+	"github.com/charmbracelet/lipgloss"
+)
 
 const (
 	AUTHOR   = "M4elstr0m"
@@ -15,3 +20,14 @@ var (
 	Commit  string = "none"
 	Date    string = "unknown"
 )
+
+func init() {
+	if Version != "v?.?.?" {
+		return
+	}
+	info, ok := debug.ReadBuildInfo()
+	if !ok || info.Main.Version == "" || info.Main.Version == "(devel)" {
+		return
+	}
+	Version = strings.TrimPrefix(info.Main.Version, "v")
+}
