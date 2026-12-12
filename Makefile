@@ -1,4 +1,4 @@
-.PHONY: run generate validate build tidy test
+.PHONY: run generate validate build tidy test release
 
 run:
 	go run ./cmd/gophoner $(ARGS)
@@ -17,3 +17,6 @@ tidy:
 
 test:
 	go test ./internal/report/... -run TestPrintPreview -v
+
+release:
+	GITHUB_TOKEN=$$(gh auth token) goreleaser release --clean

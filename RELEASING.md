@@ -61,5 +61,5 @@ git push origin v1.0.0
 
 Publish a new release
 ```sh
-GITHUB_TOKEN=$(gh auth token) goreleaser release --clean
+make release
 ```
