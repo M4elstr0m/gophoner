@@ -83,7 +83,7 @@ homebrew_casks:
     repository:
       owner: M4elstr0m
       name: homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+      token: "{{ .Env.GITHUB_TOKEN }}"
 
 winget:
   - name: gophoner
@@ -97,7 +97,7 @@ winget:
       owner: M4elstr0m
       name: winget-pkgs
       branch: "gophoner-{{ .Version }}"
-      token: "{{ .Env.WINGET_GITHUB_TOKEN }}"
+      token: "{{ .Env.GITHUB_TOKEN }}"
       pull_request:
         enabled: true
         base:
