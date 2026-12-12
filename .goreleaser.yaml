@@ -22,7 +22,7 @@ builds:
       - arm64
     ldflags:
       - -s -w
-      - -X github.com/M4elstr0m/gophoner/internal/version.Version={{.Version}}
+      - -X github.com/M4elstr0m/gophoner/internal/version.Version=v{{.Version}}
       - -X github.com/M4elstr0m/gophoner/internal/version.Commit={{.ShortCommit}}
       - -X github.com/M4elstr0m/gophoner/internal/version.Date={{.Date}}
 
@@ -58,6 +58,10 @@ release:
 
     Created by [M4elstr0m](https://github.com/M4elstr0m/).
 
+    {{ if eq .Tag "v1.0.2" -}}
+    > [!NOTE]
+    > If you installed with `go install` and `gophoner version` prints `v?.?.?`, that build cannot detect new releases by itself. Update it with `go install github.com/M4elstr0m/gophoner/cmd/gophoner@latest`.
+    {{ end }}
   footer: |
     ##
 
