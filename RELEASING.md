@@ -8,16 +8,16 @@ This document contains all the steps I used to create the releases of **gophoner
 
 ## Pre-release testing
 
-Use these commands to create dev builds and test it locally.
+Use these commands to create dev builds and test it locally (requires [just](https://github.com/casey/just)).
 
 ```sh
-make run ARGS="help"
-make run ARGS="interactive"
+just run help
+just run interactive
 # ...
 
 # or
 
-make build
+just build
 ```
 
 ## Release
@@ -61,5 +61,5 @@ git push origin v1.0.0
 
 Publish a new release
 ```sh
-make release
+just release
 ```
